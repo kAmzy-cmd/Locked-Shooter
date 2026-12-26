@@ -2828,7 +2828,8 @@ body.layout-classic #game-menu > section{border-radius:12px!important;box-shadow
           showBanner('OFF TARGET', reason, '#F87171');
         }
 
-        if (state.matchActive && ((state.goalLimit && state.score >= state.goalLimit) || state.matchTime <= 0)) {
+        const keeperWinsByCondition = state.goalLimit > 0 && state.opponentScore >= state.goalLimit;
+        if (state.matchActive && ((state.goalLimit && state.score >= state.goalLimit) || keeperWinsByCondition || state.matchTime <= 0)) {
           state.resetTimer = setTimeout(endMatch, 1250);
           return;
         }
@@ -5219,7 +5220,7 @@ body.unique-special-aura #stage-wrap:after{content:"";position:absolute;inset:-5
   content.innerHTML=html||'<div class="gm-empty">No matching guide entries. Try another search.</div>';root.querySelector('#gm-result-count').textContent=count+' ENTRIES';
  }
  root.querySelectorAll('.gm-tab').forEach(b=>b.addEventListener('click',()=>{active=b.dataset.tab;render();}));search.addEventListener('input',render);render();
- const patchButton=document.getElementById('btn-patch-notes');if(patchButton)patchButton.textContent='PATCH NOTES • RC 1.3.5';const footer=document.querySelector('.bl-hub-footer');if(footer)footer.textContent='RC 1.3.5 • ABILITY GUIDE REMASTER';
+ const patchButton=document.getElementById('btn-patch-notes');if(patchButton)patchButton.textContent='PATCH NOTES • RC 1.3.6';const footer=document.querySelector('.bl-hub-footer');if(footer)footer.textContent='RC 1.3.6 • GOALKEEPER QOL';
 })();
 </script>
 
@@ -5231,6 +5232,21 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(err => console.warn('PWA service worker:', err));
   });
 }
+</script>
+
+
+<script>
+(()=>{
+ const addRC136=()=>{
+  const list=document.querySelector('#patch-notes-modal .patch-content');
+  if(!list||document.getElementById('rc-1-3-6-entry'))return;
+  const entry=document.createElement('article');entry.id='rc-1-3-6-entry';entry.className='patch-entry mb-3';
+  entry.innerHTML='<div class="flex items-center justify-between"><h3 class="font-black text-cyan-200">RC 1.3.6 — QOL</h3><span class="text-[9px] text-amber-300">LATEST</span></div><ul class="mt-2 list-disc pl-5 text-xs text-slate-200"><li>Goalkeeper-lead defeat checks apply only when a timed match reaches full time.</li><li>In First to X Goals matches, the goalkeeper wins if their save total reaches the selected goal target before Blue Lock does.</li><li>Blue Lock wins immediately when it reaches the selected goal target first.</li></ul>';
+  list.prepend(entry);
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addRC136,{once:true});else addRC136();
+ setTimeout(addRC136,800);
+})();
 </script>
 
 </body>
